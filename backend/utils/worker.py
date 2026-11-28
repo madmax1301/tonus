@@ -940,7 +940,7 @@ class JobWorker(threading.Thread):
                     pass
 
             try:
-                from app import _reconcile_import_library_matches
+                from routers.plugin import _reconcile_import_library_matches
                 recon_summary = _reconcile_import_library_matches(
                     job_id, on_playlist_progress=_on_playlist_progress
                 )

@@ -22,6 +22,7 @@ from core import (
     resolve_metadata_provider,
     resolve_navidrome_library_path_optional,
 )
+from routers.plugin import _reconcile_import_library_matches
 from utils.auth import require_token
 from utils.job_store import (
     _db,
@@ -627,8 +628,6 @@ async def csv_queue_all(job_id: str, req: CsvQueueAllRequest, _: None = Depends(
     # gefügt. Job-scoped Reconcile direkt aus import_results.
     library_recon: Dict[str, int] = {"playlists": 0, "tracks_added": 0, "library_tracks_processed": 0}
     try:
-        # Liegt noch beim Plugin-Code in app.py; lazy, sonst Zirkelimport.
-        from app import _reconcile_import_library_matches
         library_recon = _reconcile_import_library_matches(job_id)
     except Exception as e:
         # Reconcile-Failure soll queue_all nicht killen — Tracks sind in der
