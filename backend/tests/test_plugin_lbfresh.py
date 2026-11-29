@@ -1,4 +1,4 @@
-import app as app_mod
+import routers.plugin as plugin_mod
 import services.discovery as disc
 
 
@@ -59,31 +59,31 @@ def test_fresh_release_tracks_takes_top_ranked_and_dedupes(monkeypatch):
 
 
 def test_lbfresh_discovery_queues_missing_with_sync_markers(monkeypatch):
-    monkeypatch.setattr(app_mod, "_now_ms", lambda: 1000)
+    monkeypatch.setattr(plugin_mod, "_now_ms", lambda: 1000)
     monkeypatch.setattr(disc, "lb_fresh_release_tracks", lambda *a, **k: [
         {"artist": "Have", "title": "Inlib"},
         {"artist": "Need", "title": "Missing"}])
-    monkeypatch.setattr(app_mod.navidrome_service, "find_track_id_by_artist_title",
+    monkeypatch.setattr(plugin_mod.navidrome_service, "find_track_id_by_artist_title",
                         lambda a, t: "sub-have" if a == "Have" else None)
     monkeypatch.setattr(disc, "deezer_search_track",
                         lambda a, t: {"id": 4242, "title": t,
                                       "artist": {"name": a}, "album": {"title": "Alb"}})
-    monkeypatch.setattr(app_mod, "get_duplicate_download_reason", lambda *a, **k: None)
-    monkeypatch.setattr(app_mod, "_resolve_track_for_queue", lambda tid, prov, hint: hint)
-    monkeypatch.setattr(app_mod, "resolve_navidrome_library_path_optional",
+    monkeypatch.setattr(plugin_mod, "get_duplicate_download_reason", lambda *a, **k: None)
+    monkeypatch.setattr(plugin_mod, "_resolve_track_for_queue", lambda tid, prov, hint: hint)
+    monkeypatch.setattr(plugin_mod, "resolve_navidrome_library_path_optional",
                         lambda x: "/music")
     captured = []
-    monkeypatch.setattr(app_mod, "upsert_job",
+    monkeypatch.setattr(plugin_mod, "upsert_job",
                         lambda job_id, **kw: captured.append((job_id, kw["payload"])))
 
-    req = app_mod.PluginLbFreshDiscoveryRequest(
+    req = plugin_mod.PluginLbFreshDiscoveryRequest(
         navidrome_user="admin", listenbrainz_user="lbuser")
-    app_mod._run_plugin_lbfresh_discovery(req)
+    plugin_mod._run_plugin_lbfresh_discovery(req)
 
     assert [c[0] for c in captured] == ["4242"]
     p = captured[0][1]
     assert p["plugin_sync_playlist_name"] == "Fresh Releases"
     assert p["plugin_sync_navidrome_user"] == "admin"
 
-    assert app_mod._existing_in_library(app_mod._lbfresh_items(req), 60) == [
+    assert plugin_mod._existing_in_library(plugin_mod._lbfresh_items(req), 60) == [
         {"subsonic_id": "sub-have", "artist": "Have", "title": "Inlib"}]

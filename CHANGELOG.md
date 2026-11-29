@@ -12,6 +12,13 @@ into a new dated section.
 
 ## [Unreleased]
 
+### Changed
+
+- **Backend aufgeteilt.** `app.py` ist von rund 4.900 auf 2.650 Zeilen
+  geschrumpft. Import-, Queue- und Plugin-Endpoints liegen jetzt in
+  `backend/routers/` (neben Auth), Services, Worker und gemeinsame Helfer in
+  `backend/core.py`. Am Verhalten und an der API ändert sich nichts.
+
 ---
 
 ## [0.10.0] — 2026-11-24
