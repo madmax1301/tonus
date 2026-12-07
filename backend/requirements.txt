@@ -42,4 +42,4 @@ PyJWT==2.15.1
 #   verwundbare Pfad ist nicht erreichbar — Bump trotzdem, weil der Audit die
 #   installierte Version misst, nicht die erreichbaren Codepfade. Fernet-API
 #   ist in 50.0.0 unverändert, die Breaking Changes betreffen X.509-Verify.
-cryptography==50.0.2
+cryptography==51.0.1
