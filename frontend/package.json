@@ -16,18 +16,18 @@
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.5",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.7.9",
+    "svelte": "^5.61.1",
+    "svelte-check": "^4.8.1",
     "tailwindcss": "^4.0.0",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   },
   "dependencies": {
-    "bits-ui": "^2.24.0",
+    "bits-ui": "^2.24.1",
     "lucide-svelte": "^1.0.1"
   },
   "imports": {
